@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Appointments
+{% endblock title %}
+
+{% block body %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+  {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+  {% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="container mt-5">
+  <h2 class="text-center">Your Appointments</h2>
+
+  {% if query %}
+  <table class="table table-hover">
+    <thead class="thead-dark">
+      <tr>
+        <th scope="col">Patient Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Doctor</th>
+        <th scope="col">Department</th>
+        <th scope="col">Date</th>
+        <th scope="col">Time</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for post in query %}
+      <tr>
+        <td>{{ post.name }}</td>
+        <td>{{ post.email }}</td>
+        <td>{{ post.doctor_email }}</td>
+        <td>{{ post.dept }}</td>
+        <td>{{ post.date }}</td>
+        <td>{{ post.time }}</td>
+        <td>
+          <a href="{{ url_for('edit', pid=post._id) }}" class="btn btn-sm btn-warning">Edit</a>
+          <a href="{{ url_for('delete', pid=post._id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="text-center">No Appointments Found</p>
+  {% endif %}
+</div>
+
+{% endblock body %}
